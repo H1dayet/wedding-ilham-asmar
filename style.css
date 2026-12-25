@@ -178,22 +178,6 @@ body:not(.revealed) .scroll-cue { visibility: hidden; }
 .paper { background: linear-gradient(180deg, transparent, var(--veil) 140px, var(--veil) calc(100% - 140px), transparent); }
 .verse { max-width: 30ch; margin: 18px auto 0; font-size: 1.4rem; line-height: 1.55; font-style: italic; text-wrap: pretty; }
 
-/* ---------- Program: host + timeline ---------- */
-.host-label { margin-top: 22px; font-size: .76rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); padding-left: .3em; }
-.host { font: 400 2.7rem/1.2 var(--script); color: var(--ice); }
-/* time | dot on the line | act */
-.timeline { --tc: 76px; position: relative; list-style: none; max-width: 320px; margin: 34px auto 0; padding: 0; text-align: left; }
-.timeline::before { content: ''; position: absolute; left: calc(var(--tc) + 14px); top: 14px; bottom: 34px; width: 1px; background: oklch(0.86 0.012 255 / .35); }
-.timeline li { position: relative; display: grid; grid-template-columns: var(--tc) 1fr; column-gap: 28px; align-items: baseline; padding-bottom: 26px; }
-.timeline li::before {
-  content: ''; position: absolute; left: calc(var(--tc) + 9px); top: 9px; width: 11px; height: 11px; border-radius: 50%;
-  background: var(--snow); box-shadow: 0 0 0 4px var(--night-950), 0 0 0 5px var(--silver-2), 0 0 12px 2px oklch(0.9 0.04 245 / .6);
-}
-.timeline time { font: 400 1.65rem/1.1 var(--serif); color: var(--ice); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
-.t-title { font-size: .76rem; font-weight: 600; line-height: 1.5; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-.t-who { font: 400 1.5rem/1.2 var(--script); color: var(--snow); }
-.t-title + .t-who { margin-top: 2px; }
-
 /* ---------- Date: frosted crystal band (the one light section) ---------- */
 .date { background: oklch(0.97 0.008 255 / .95); color: var(--ink); margin: 72px 0 40px; }
 .date .title { color: var(--sapphire); text-shadow: none; }
@@ -263,7 +247,6 @@ footer { position: relative; padding: 22px; text-align: center; font-size: .72re
     .hero-text { animation: fade-up linear both; animation-timeline: view(); animation-range: exit 0% exit 70%; }
     .closing-fg { animation: fg-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .closing-wreath { animation: bloom linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
-    .timeline li { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     .title { animation: grow-center linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
     .the-day path { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 40% cover 55%; }
     .event .e-time { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
@@ -274,7 +257,6 @@ footer { position: relative; padding: 22px; text-align: center; font-size: .72re
 @keyframes swag-lift { to { transform: translateY(-40%); opacity: .2; } }
 @keyframes fade-up { to { transform: translateY(-60px); opacity: 0; } }
 @keyframes bloom { from { scale: .78; opacity: .1; rotate: -8deg; } to { scale: 1; opacity: 1; rotate: 0deg; } }
-@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } }
 @keyframes grow-center { from { clip-path: inset(0 50% 0 50%); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes settle { from { letter-spacing: .2em; opacity: 0; } to { letter-spacing: -.02em; opacity: 1; } }

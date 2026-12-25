@@ -23,12 +23,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/cover-poster.webp">
 <link rel="preload" as="image" href="assets/scene.webp">
-<link rel="stylesheet" href="style.css?v=3"><!-- bump ?v= on every change so phones skip their cached copy -->
+<link rel="stylesheet" href="style.css?v=4"><!-- bump ?v= on every change so phones skip their cached copy -->
 
 <script>
 // ===== EDIT ONLY THIS BLOCK =====
 // Guests pick Azərbaycanca, Русский or English first; every text below exists in all three.
-// TODO (marked below): time, program, host, families, music: waiting for the couple's details
+// TODO (marked below): time, families, music: waiting for the couple's details
 const CONFIG = {
   names: { az: ['İlham', 'Əsmər'], ru: ['Ильхам', 'Асмер'], en: ['Ilham', 'Asmar'] },   // groom, bride (spelled as on their engagement invite)
   date: '2027-01-27T18:00:00+04:00',   // 27 January 2027; TODO: time not confirmed yet (18:00 assumed)
@@ -51,13 +51,6 @@ const CONFIG = {
       events: [{ title: 'Toy mərasimi', time: '18:00', place: 'Sapfir Saray', address: 'Bakı, Azərbaycan' }],
       mapTitle: 'Məkanın xəritəsi',
       directions: 'Marşrutu göstər',
-      programTitle: 'Gecənin proqramı',
-      hostLabel: 'Gecənin aparıcısı',
-      host: 'Aparıcı',                 // TODO; '' hides the host lines
-      program: [                       // TODO; title and/or who, either can be left out
-        { time: '19:00', title: 'Təntənəli açılış' },
-        { time: '23:00', title: 'Tortun təqdimatı' },
-      ],
       thanks: 'Təşəkkürlər',
       closing: 'Bu gecə yanımızda olmağınız bizim üçün ən qiymətli hədiyyədir. Sevincimizi sizinlə bölüşəcəyimiz anı səbirsizliklə gözləyirik.',
       regards: 'Hörmətlə,',
@@ -80,13 +73,6 @@ const CONFIG = {
       events: [{ title: 'Свадебное торжество', time: '18:00', place: 'Sapfir Saray', address: 'Баку, Азербайджан' }],
       mapTitle: 'Карта места',
       directions: 'Проложить маршрут',
-      programTitle: 'Программа вечера',
-      hostLabel: 'Ведущий вечера',
-      host: 'Ведущий',                 // TODO
-      program: [                       // TODO
-        { time: '19:00', title: 'Торжественное открытие' },
-        { time: '23:00', title: 'Свадебный торт' },
-      ],
       thanks: 'Спасибо',
       closing: 'Ваше присутствие в этот вечер — самый дорогой подарок для нас. С нетерпением ждём момента, когда разделим нашу радость с вами.',
       regards: 'С уважением,',
@@ -109,13 +95,6 @@ const CONFIG = {
       events: [{ title: 'Wedding celebration', time: '18:00', place: 'Sapfir Saray', address: 'Baku, Azerbaijan' }],
       mapTitle: 'Map of the venue',
       directions: 'Get directions',
-      programTitle: 'The evening',
-      hostLabel: 'Host of the evening',
-      host: 'Host',                    // TODO
-      program: [                       // TODO
-        { time: '19:00', title: 'Grand opening' },
-        { time: '23:00', title: 'Wedding cake' },
-      ],
       thanks: 'Thank you',
       closing: 'Your presence this evening is the most precious gift to us. We can’t wait to share our joy with you.',
       regards: 'With love,',
@@ -201,13 +180,6 @@ const CONFIG = {
       <a class="btn light" id="directions" target="_blank" rel="noopener" data-t="directions"></a>
     </section>
 
-    <!-- Program: host + timeline -->
-    <section class="program" id="program">
-      <h2 class="title" data-t="programTitle"></h2>
-      <p class="host-label" data-t="hostLabel"></p>
-      <p class="host" data-t="host"></p>
-      <ol class="timeline" id="timeline"></ol>
-    </section>
   </div>
 
   <!-- Closing: back out into the ballroom -->
@@ -233,6 +205,6 @@ const CONFIG = {
 </button>
 <audio id="audio" loop preload="none"></audio>
 
-<script src="script.js?v=1"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

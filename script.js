@@ -61,7 +61,6 @@ function apply(chosen) {
   };
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = vals[el.dataset.t] ?? ''; });
   $('#map').title = T.mapTitle;
-  if (!T.host) document.querySelectorAll('.host-label, .host').forEach((el) => el.remove());
 
   // personal link: ?to=Name replaces "Qonağımız"; Russian drops "Дорогой", which would need the guest's gender
   const to = new URLSearchParams(location.search).get('to');
@@ -69,23 +68,6 @@ function apply(chosen) {
     $('#guest').textContent = to.slice(0, 60);
     if (lang === 'ru') $('#dear').remove();
   }
-
-  // Program timeline
-  T.program.forEach(({ time, title, who }) => {
-    const li = document.createElement('li');
-    const t = document.createElement('time');
-    t.textContent = time;
-    const box = document.createElement('div');
-    for (const [cls, val] of [['t-title', title], ['t-who', who]]) {
-      if (!val) continue;
-      const p = document.createElement('p');
-      p.className = cls;
-      p.textContent = val;
-      box.append(p);
-    }
-    li.append(t, box);
-    $('#timeline').append(li);
-  });
 
   // Venue
   T.events.forEach((ev) => {
