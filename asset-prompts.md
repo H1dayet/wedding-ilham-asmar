@@ -4,6 +4,7 @@ Theme: a **crystal winter ballroom**. Midnight sapphire darkness, crystal bead c
 white roses, candles in glass, soft blue spotlights, a glowing white damask floor, and the white tutus of the ballerinas (as feathers and the music box).
 Attach 2–3 of the theme photos as **style reference**. **No people in any image** (the porcelain ballerina in the music box is a figurine).
 Export as `.webp` with the file names below; the site already uses these names, so new files drop straight in.
+Final art and video are in (sapfir-saray-assets); cover-poster.webp is cut from the video's first frame so the box does not jump when it starts.
 
 ## Shared style (paste at the end of every prompt)
 

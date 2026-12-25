@@ -80,7 +80,7 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 /* =================== The scene (fixed) =================== */
 .scene {
   position: fixed; top: 0; bottom: 0; left: 50%; width: var(--col); translate: -50% 0;
-  z-index: var(--z-scene); overflow: hidden; background: #0b1230;   /* = the scene's top edge; update when the art arrives */
+  z-index: var(--z-scene); overflow: hidden; background: #091027;   /* = the scene's top edge */
 }
 /* full width, pinned near the bottom: on tall phones the night sky fills above it, keeping the stage below the names */
 .scene-bg {
@@ -90,7 +90,7 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 .revealing .scene-bg { transform: scale(1); transition: transform 3.4s var(--ease-out) 1.2s; }
 
 /* =================== Step 2, cover: the music box video =================== */
-.gate { position: fixed; inset: 0; z-index: var(--z-gate); overflow: hidden; background: #070b1c; transition: opacity 1.3s ease; }   /* = the video's top edge; update when it arrives */
+.gate { position: fixed; inset: 0; z-index: var(--z-gate); overflow: hidden; background: #000218; transition: opacity 1.3s ease; }   /* = the video's top edge */
 .gate.gone { opacity: 0; }
 .cover-video { position: absolute; top: 0; left: 50%; translate: -50% 0; width: var(--col); height: 100%; object-fit: cover; object-position: 50% 100%; }   /* keep the music box in view; crop the dark top */
 .cover {
