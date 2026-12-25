@@ -28,14 +28,14 @@
 <script>
 // ===== EDIT ONLY THIS BLOCK =====
 // Guests pick Azərbaycanca, Русский or English first; every text below exists in all three.
-// TODO (marked below): time, families, music: waiting for the couple's details
+// TODO (marked below): time, families: waiting for the couple's details
 const CONFIG = {
   names: { az: ['İlham', 'Əsmər'], ru: ['Ильхам', 'Асмер'], en: ['Ilham', 'Asmar'] },   // groom, bride (spelled as on their engagement invite)
   date: '2027-01-27T18:00:00+04:00',   // 27 January 2027; TODO: time not confirmed yet (18:00 assumed)
   timeZone: 'Asia/Baku',
   mapQuery: 'Sapfir Saray, Bakı',     // what you'd type into Google Maps (not shown to guests)
-  music: '',                           // TODO: e.g. 'assets/music.mp3'; '' for no music
-  musicStart: 0,                       // seconds into the song to start from
+  music: 'assets/music.mp3',          // Tchaikovsky, Sleeping Beauty Waltz; the file is already cut to start at 0:34 of the original
+  musicStart: 0,                       // seconds into the file to start from
   text: {
     az: {
       pageTitle: 'İlham & Əsmər · Toy dəvətnaməsi',
