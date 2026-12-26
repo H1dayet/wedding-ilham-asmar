@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/card-front.webp">
 <link rel="preload" as="image" href="assets/scene.webp">
-<link rel="stylesheet" href="style.css?v=15"><!-- bump ?v= on every change so phones skip their cached copy -->
+<link rel="stylesheet" href="style.css?v=16"><!-- bump ?v= on every change so phones skip their cached copy -->
 
 <script>
 // ===== EDIT ONLY THIS BLOCK =====
@@ -52,6 +52,9 @@ const CONFIG = {
       sealHint: 'Açmaq üçün möhürə toxunun',
       heroKicker: 'Toy gecəsi',
       scroll: 'Aşağı sürüşdürün',
+      intro1: 'Hər gözəl hekayənin unudulmaz bir başlanğıcı, hər sevginin isə əbədi bir ünvanı vardır…',
+      intro2: 'Bir ömür boyu davam edəcək birlik yolunda atacağımız bu ilk addımın sevincini sizinlə bölüşməkdən böyük xoşbəxtlik duyarıq.',
+      intro3: 'Bu özəl günümüzdə iştirakınızla sevincimizə şərik olmağınızı arzulayırıq.',
       dateTitle: 'Tarixi qeyd edin',
       venueTitle: 'Nə vaxt və harada',
       events: [{ title: 'Toy mərasimi', time: '18:00', place: 'Sapfir Saray', address: 'Bakı, Azərbaycan' }],
@@ -92,6 +95,9 @@ const CONFIG = {
       sealHint: 'Коснитесь печати, чтобы открыть',
       heroKicker: 'Свадебный вечер',
       scroll: 'Пролистайте вниз',
+      intro1: 'У каждой прекрасной истории есть своё особенное начало, а у настоящей любви — вечность…',
+      intro2: 'Вступая на путь совместной жизни, мы будем счастливы разделить радость этого прекрасного мгновения с самыми дорогими нашему сердцу людьми.',
+      intro3: 'Для нас будет большой честью видеть вас среди гостей в этот особенный день, разделив с нами счастье и тепло нашего торжества.',
       dateTitle: 'Сохраните дату',
       venueTitle: 'Когда и где',
       events: [{ title: 'Свадебное торжество', time: '18:00', place: 'Sapfir Saray', address: 'Баку, Азербайджан' }],
@@ -132,6 +138,9 @@ const CONFIG = {
       sealHint: 'Touch the seal to open',
       heroKicker: 'Wedding evening',
       scroll: 'Scroll down',
+      intro1: 'Every beautiful love story begins with a special moment, and some beginnings are destined to last forever…',
+      intro2: 'As we embark upon a lifetime together, it would be our greatest joy to share the beginning of our forever with those dearest to our hearts.',
+      intro3: 'Your presence would be a cherished honour as we celebrate this most meaningful occasion.',
       dateTitle: 'Save the date',
       venueTitle: 'When and where',
       events: [{ title: 'Wedding celebration', time: '18:00', place: 'Sapfir Saray', address: 'Baku, Azerbaijan' }],
@@ -219,6 +228,13 @@ const CONFIG = {
   </section>
 
   <div class="paper">
+    <!-- Intro -->
+    <section class="intro">
+      <p class="verse" data-t="intro1"></p>
+      <p data-t="intro2"></p>
+      <p data-t="intro3"></p>
+    </section>
+
     <!-- Date -->
     <section class="date" id="date">
       <h2 class="title" data-t="dateTitle"></h2>

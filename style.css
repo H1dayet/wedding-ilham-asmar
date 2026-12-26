@@ -227,6 +227,10 @@ body:not(.revealed) .scroll-cue { visibility: hidden; }
 .paper { background: linear-gradient(180deg, transparent, var(--veil) 140px, var(--veil) calc(100% - 140px), transparent); }
 .verse { max-width: 30ch; margin: 18px auto 0; font-size: 1.4rem; line-height: 1.55; font-style: italic; text-wrap: pretty; }
 
+.intro { padding: 72px 28px 0; }
+.intro p { max-width: 32ch; margin: 18px auto 0; text-wrap: pretty; }
+.intro .verse { margin-top: 0; }
+
 /* ---------- Date: frosted crystal band ---------- */
 .date { background: oklch(0.99 0.006 250 / .92); box-shadow: 0 0 0 1px oklch(0.8 0.03 255 / .5); color: var(--ink); margin: 72px 0 40px; }
 .cal { max-width: 300px; margin: 18px auto 44px; }
