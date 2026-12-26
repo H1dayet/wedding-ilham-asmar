@@ -98,7 +98,7 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 }
 .gate::before {   /* night behind the card; fades as the doors open so the ballroom shows through */
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(120% 75% at 50% 48%, var(--night-900), var(--night-950) 72%);
+  background: #0a1536 url(assets/card-bg.webp) center / cover;   /* sapphire velvet */
   transition: opacity 1.2s ease .4s;
 }
 .gate.open::before { opacity: 0; }
@@ -107,48 +107,31 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 .card-label { display: flex; align-items: center; gap: 14px; font-size: .74rem; font-weight: 600; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: var(--silver); transition: opacity .5s ease; }
 .card-label::before, .card-label::after { content: ''; width: 5px; height: 5px; rotate: 45deg; background: var(--gold); }
 
-.card { position: relative; width: min(100%, 440px); height: 100%; max-height: 780px; transform-style: preserve-3d; }
+.card { position: relative; height: min(100%, 860px, (100vw - 32px) * 2); aspect-ratio: 1 / 2; transform-style: preserve-3d; }   /* the art is 1:2 */
 .door {
-  position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden;
-  background: linear-gradient(165deg, #f7f9fd 0%, #e3e8f4 46%, #f2f5fb 68%, #dbe1ef 100%) 0 0 / 200% 100%;   /* pearl paper with a soft sheen, one sheet across both doors */
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  background: url(assets/card-front.webp) 0 0 / 200% 100%;   /* one card image; each door shows its half */
   box-shadow: 0 30px 60px -24px rgb(0 0 0 / .75);
   transition: transform 1.7s cubic-bezier(.6, .05, .25, 1) .3s, filter 1.7s ease .3s;
 }
-.door.l { left: 0; transform-origin: 0 50%; border-radius: 6px 0 0 6px; }
-.door.r { right: 0; transform-origin: 100% 50%; border-radius: 0 6px 6px 0; background-position: 100% 0; }
-.door.l { box-shadow: inset -1px 0 0 oklch(0.6 0.03 258 / .45), 0 30px 60px -24px rgb(0 0 0 / .75); }   /* the seam */
-.door.r { box-shadow: inset 1px 0 0 #fff, 0 30px 60px -24px rgb(0 0 0 / .75); }
-/* double frame line, open at the seam */
-.door::before, .door::after { content: ''; position: absolute; top: 12px; bottom: 12px; z-index: 1; border: 1px solid oklch(0.72 0.03 258 / .75); pointer-events: none; }
-.door::after { top: 18px; bottom: 18px; border-color: oklch(0.82 0.025 258 / .7); }
-.door.l::before { left: 12px; right: 0; border-right: 0; }
-.door.l::after { left: 18px; right: 0; border-right: 0; }
-.door.r::before { right: 12px; left: 0; border-left: 0; }
-.door.r::after { right: 18px; left: 0; border-left: 0; }
-/* the white art, pressed into the paper: a shadow below, a light edge above. One piece spans both doors; each door shows its half */
-.door img { position: absolute; max-width: none; filter: drop-shadow(0 1.5px 1px oklch(0.35 0.07 262 / .5)) drop-shadow(0 -1px 0 #fff); }
-.d-orn { width: 180%; top: 6%; }
-.d-orn.bottom { top: auto; bottom: 6%; rotate: 180deg; }
-.d-wreath { width: 156%; top: 50%; translate: 0 -50%; }
-.door.l .d-orn { right: -90%; }
-.door.r .d-orn { left: -90%; }
-.door.l .d-wreath { right: -78%; }
-.door.r .d-wreath { left: -78%; }
+.door.l { left: 0; transform-origin: 0 50%; border-radius: 4px 0 0 4px; }
+.door.r { right: 0; transform-origin: 100% 50%; border-radius: 0 4px 4px 0; background-position: 100% 0; }
 .gate.open .door.l { transform: rotateY(-108deg); filter: brightness(.75); }
 .gate.open .door.r { transform: rotateY(108deg); filter: brightness(.75); }
 
 /* the sapphire wax seal over the seam */
 .seal {
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
-  display: grid; place-items: center; width: 118px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
+  position: absolute; left: 50%; top: 49.4%; translate: -50% -50%; z-index: 2;   /* centred in the card's crystal ring */
+  container-type: inline-size;
+  display: grid; place-items: center; width: 40%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   animation: seal-breathe 3.2s ease-in-out infinite;
   transition: scale .45s var(--ease-out), opacity .45s ease;
 }
-.seal svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 7px 10px rgb(8 16 50 / .45)); }
-.mono { position: relative; font: 400 2.7rem/1 var(--script); color: oklch(0.93 0.025 250); letter-spacing: -.02em; padding: .08em .02em 0 0; text-shadow: 0 -1px 0 rgb(0 0 20 / .45), 0 1px 0 rgb(255 255 255 / .3); }
+.seal img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgb(8 16 50 / .35)); }
+.mono { position: relative; font: 400 27cqw/1 var(--script); color: #eef1f7; letter-spacing: -.02em; padding: .1em .02em 0 0; text-shadow: 0 1.5px 0 rgb(0 0 30 / .55), 0 -1px 0 rgb(255 255 255 / .5); }   /* silver, like the stamp's border */
 .seal::after {   /* the "touch me" ring */
-  content: ''; position: absolute; inset: 4px; border-radius: 50%; border: 1.5px solid oklch(0.5 0.1 262 / .75); pointer-events: none;
+  content: ''; position: absolute; inset: 12%; border-radius: 50%; border: 1.5px solid oklch(0.5 0.1 262 / .75); pointer-events: none;
   animation: halo 2.6s ease-out infinite;
 }
 .seal:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 50%; }

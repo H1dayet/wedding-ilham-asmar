@@ -16,7 +16,7 @@ function familyPreview(res, key) {
     .on('meta[property="og:description"]', set(text))
     .on('meta[name="description"]', set(text))
     .on('meta[property="og:url"]', set(`https://huselabs.az/ilham-asmar/?from=${key}`))
-    .on('meta[property="og:image"]', set(`https://huselabs.az/ilham-asmar/assets/og-${key}.jpg`))
+    .on('meta[property="og:image"]', set(`https://huselabs.az/ilham-asmar/assets/og-${key}.jpg?v=2`))
     .transform(res);
 }
 

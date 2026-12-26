@@ -11,7 +11,7 @@
 <meta property="og:description" content="27.01.2027 · Sapfir Saray, Bakı. Sizi toyumuza dəvət edirik · Приглашаем вас на нашу свадьбу · We invite you to our wedding.">
 <!-- link preview (WhatsApp, Telegram…); the image URL must be absolute. ?from=gadimbayli / ?from=asadov get their own, swapped in by cloudflare/worker.js -->
 <meta property="og:url" content="https://huselabs.az/ilham-asmar/">
-<meta property="og:image" content="https://huselabs.az/ilham-asmar/assets/og.jpg">
+<meta property="og:image" content="https://huselabs.az/ilham-asmar/assets/og.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="945">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/cover-poster.webp">
 <link rel="preload" as="image" href="assets/scene.webp">
-<link rel="stylesheet" href="style.css?v=6"><!-- bump ?v= on every change so phones skip their cached copy -->
+<link rel="stylesheet" href="style.css?v=8"><!-- bump ?v= on every change so phones skip their cached copy -->
 
 <script>
 // ===== EDIT ONLY THIS BLOCK =====
@@ -131,19 +131,10 @@ const CONFIG = {
 <div class="gate" id="gate">
   <p class="card-label" data-t="cardLabel"></p>
   <div class="card">
-    <div class="door l" aria-hidden="true"><img class="d-orn" src="assets/ornament.webp" alt=""><img class="d-wreath" src="assets/wreath.webp" alt=""><img class="d-orn bottom" src="assets/ornament.webp" alt=""></div>
-    <div class="door r" aria-hidden="true"><img class="d-orn" src="assets/ornament.webp" alt=""><img class="d-wreath" src="assets/wreath.webp" alt=""><img class="d-orn bottom" src="assets/ornament.webp" alt=""></div>
+    <div class="door l" aria-hidden="true"></div>
+    <div class="door r" aria-hidden="true"></div>
     <button class="seal" id="open">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <defs>
-          <filter id="wax-edge"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
-          <radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#7d9be0"/><stop offset=".5" stop-color="#2f4da0"/><stop offset="1" stop-color="#132461"/></radialGradient>
-        </defs>
-        <circle cx="60" cy="60" r="53" fill="url(#wax)" filter="url(#wax-edge)"/>
-        <circle cx="60" cy="60" r="39" fill="#0b1a4d" fill-opacity=".22"/>
-        <circle cx="60" cy="60" r="39" fill="none" stroke="#c9d6f5" stroke-opacity=".55" stroke-width="1.5"/>
-        <circle cx="60" cy="60" r="34" fill="none" stroke="#c9d6f5" stroke-opacity=".25" stroke-width="1" stroke-dasharray="1 3"/>
-      </svg>
+      <img src="assets/seal.webp" alt="">
       <span class="mono" data-t="mono"></span>
     </button>
   </div>
