@@ -52,18 +52,22 @@ function apply(chosen) {
   const [groom, bride] = C.names[lang];
   document.documentElement.lang = lang;
   document.title = T.pageTitle;
+  const params = new URLSearchParams(location.search);
   const vals = {
     ...T, groom, bride,
     initials: `${groom[0]}&${bride[0]}`,
+    mono: groom[0] + bride[0],
+    families: (C.families[params.get('from')] || C.families.both)[lang],
     dateDots,
     dateLong: l.long(l.weekdays[dow], dd, l.month[mo - 1], y),
     monthYear: `${l.monthNom[mo - 1]} ${y}`,
   };
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = vals[el.dataset.t] ?? ''; });
   $('#map').title = T.mapTitle;
+  $('#open').ariaLabel = T.sealHint;
 
   // personal link: ?to=Name replaces "Qonağımız"; Russian drops "Дорогой", which would need the guest's gender
-  const to = new URLSearchParams(location.search).get('to');
+  const to = params.get('to');
   if (to) {
     $('#guest').textContent = to.slice(0, 60);
     if (lang === 'ru') $('#dear').remove();
@@ -110,9 +114,8 @@ document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('clic
   setTimeout(() => langScreen.remove(), 900);
 }));
 
-// ---- Step 2, opening: the video plays the music box opening; its last frame (soft light) fades into the invitation ----
+// ---- Step 2, opening: tapping the seal breaks it and swings the card's doors open onto the ballroom ----
 const gate = $('#gate');
-const video = $('#coverVideo');
 const audio = $('#audio');
 const musicBtn = $('#music');
 let revealed = false;
@@ -133,13 +136,9 @@ function openInvite() {
     musicBtn.hidden = false;
     audio.play().catch(() => {});
   }
-  if (rm) return reveal();
-  video.addEventListener('ended', reveal);
-  video.play().catch(reveal);                     // can't play (data saver, old phone, no video yet): straight to the invitation
-  setTimeout(reveal, 9000);                        // safety net if 'ended' never comes (stalled network)
+  setTimeout(reveal, rm ? 0 : 1100);   // the names start writing in while the doors are still swinging
 }
 $('#open').addEventListener('click', openInvite);
-video.addEventListener('click', openInvite);
 musicBtn.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
 audio.addEventListener('play', () => { musicBtn.classList.add('playing'); musicBtn.ariaLabel = T.musicOff; });
 audio.addEventListener('pause', () => { musicBtn.classList.remove('playing'); musicBtn.ariaLabel = T.musicOn; });

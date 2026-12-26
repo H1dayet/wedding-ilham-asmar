@@ -89,26 +89,85 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 }
 .revealing .scene-bg { transform: scale(1); transition: transform 3.4s var(--ease-out) 1.2s; }
 
-/* =================== Step 2, cover: the music box video =================== */
-.gate { position: fixed; inset: 0; z-index: var(--z-gate); overflow: hidden; background: #000218; transition: opacity 1.3s ease; }   /* = the video's top edge */
-.gate.gone { opacity: 0; }
-.cover-video { position: absolute; top: 0; left: 50%; translate: -50% 0; width: var(--col); height: 100%; object-fit: cover; object-position: 50% 100%; }   /* keep the music box in view; crop the dark top */
-.cover {
-  position: absolute; inset: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px;
-  padding: max(8svh, 40px) 18px 0; text-align: center; color: var(--snow);
-  transition: opacity .7s ease, scale .9s var(--ease-out);
+/* =================== Step 2, cover: the sealed gate-fold card =================== */
+.gate {
+  position: fixed; inset: 0; z-index: var(--z-gate); overflow: hidden; perspective: 1800px;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 16px;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+  transition: opacity .9s ease .35s;
 }
-.cover-names { display: flex; flex-direction: column; font: 400 clamp(3rem, min(16vw, 8svh), 4.4rem)/1 var(--script); color: var(--ice); text-shadow: 0 0 20px oklch(0.9 0.04 245 / .45), 0 2px 12px rgb(0 0 0 / .5); }
-.cover-names .amp { font: italic 400 .42em/1.2 var(--serif); color: var(--gold); margin-bottom: .3em; }   /* clear of the tall Ə below */
-/* diagonal: groom steps up-left, bride down-right */
-.cover-names > span:first-child { margin-right: 1.1em; }
-.cover-names > span:last-child { margin-left: 1.1em; }
-.cover-date { margin-top: -4px; font-size: 1.05rem; font-weight: 600; letter-spacing: .3em; color: var(--silver); padding-left: .3em; text-shadow: 0 1px 8px rgb(0 0 0 / .7); }
-.cover-to { font-size: 1.15rem; line-height: 1.4; font-style: italic; color: var(--snow); text-shadow: 0 1px 10px rgb(0 0 0 / .7); }
-.cover-to strong { display: block; font: 400 2.5rem/1.2 var(--script); font-style: normal; color: var(--snow); }
-.gate #open { position: absolute; bottom: max(4svh, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; white-space: nowrap; transition: opacity .4s ease, transform .4s var(--ease-out); }
-.gate.open .cover { opacity: 0; scale: .94; }
-.gate.open #open { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.gate::before {   /* night behind the card; fades as the doors open so the ballroom shows through */
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(120% 75% at 50% 48%, var(--night-900), var(--night-950) 72%);
+  transition: opacity 1.2s ease .4s;
+}
+.gate.open::before { opacity: 0; }
+.gate.gone { opacity: 0; pointer-events: none; }
+
+.card-label { display: flex; align-items: center; gap: 14px; font-size: .74rem; font-weight: 600; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: var(--silver); transition: opacity .5s ease; }
+.card-label::before, .card-label::after { content: ''; width: 5px; height: 5px; rotate: 45deg; background: var(--gold); }
+
+.card { position: relative; width: min(100%, 440px); height: 100%; max-height: 780px; transform-style: preserve-3d; }
+.door {
+  position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden;
+  background: linear-gradient(165deg, #f7f9fd 0%, #e3e8f4 46%, #f2f5fb 68%, #dbe1ef 100%) 0 0 / 200% 100%;   /* pearl paper with a soft sheen, one sheet across both doors */
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / .75);
+  transition: transform 1.7s cubic-bezier(.6, .05, .25, 1) .3s, filter 1.7s ease .3s;
+}
+.door.l { left: 0; transform-origin: 0 50%; border-radius: 6px 0 0 6px; }
+.door.r { right: 0; transform-origin: 100% 50%; border-radius: 0 6px 6px 0; background-position: 100% 0; }
+.door.l { box-shadow: inset -1px 0 0 oklch(0.6 0.03 258 / .45), 0 30px 60px -24px rgb(0 0 0 / .75); }   /* the seam */
+.door.r { box-shadow: inset 1px 0 0 #fff, 0 30px 60px -24px rgb(0 0 0 / .75); }
+/* double frame line, open at the seam */
+.door::before, .door::after { content: ''; position: absolute; top: 12px; bottom: 12px; z-index: 1; border: 1px solid oklch(0.72 0.03 258 / .75); pointer-events: none; }
+.door::after { top: 18px; bottom: 18px; border-color: oklch(0.82 0.025 258 / .7); }
+.door.l::before { left: 12px; right: 0; border-right: 0; }
+.door.l::after { left: 18px; right: 0; border-right: 0; }
+.door.r::before { right: 12px; left: 0; border-left: 0; }
+.door.r::after { right: 18px; left: 0; border-left: 0; }
+/* the white art, pressed into the paper: a shadow below, a light edge above. One piece spans both doors; each door shows its half */
+.door img { position: absolute; max-width: none; filter: drop-shadow(0 1.5px 1px oklch(0.35 0.07 262 / .5)) drop-shadow(0 -1px 0 #fff); }
+.d-orn { width: 180%; top: 6%; }
+.d-orn.bottom { top: auto; bottom: 6%; rotate: 180deg; }
+.d-wreath { width: 156%; top: 50%; translate: 0 -50%; }
+.door.l .d-orn { right: -90%; }
+.door.r .d-orn { left: -90%; }
+.door.l .d-wreath { right: -78%; }
+.door.r .d-wreath { left: -78%; }
+.gate.open .door.l { transform: rotateY(-108deg); filter: brightness(.75); }
+.gate.open .door.r { transform: rotateY(108deg); filter: brightness(.75); }
+
+/* the sapphire wax seal over the seam */
+.seal {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
+  display: grid; place-items: center; width: 118px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: seal-breathe 3.2s ease-in-out infinite;
+  transition: scale .45s var(--ease-out), opacity .45s ease;
+}
+.seal svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 7px 10px rgb(8 16 50 / .45)); }
+.mono { position: relative; font: 400 2.7rem/1 var(--script); color: oklch(0.93 0.025 250); letter-spacing: -.02em; padding: .08em .02em 0 0; text-shadow: 0 -1px 0 rgb(0 0 20 / .45), 0 1px 0 rgb(255 255 255 / .3); }
+.seal::after {   /* the "touch me" ring */
+  content: ''; position: absolute; inset: 4px; border-radius: 50%; border: 1.5px solid oklch(0.5 0.1 262 / .75); pointer-events: none;
+  animation: halo 2.6s ease-out infinite;
+}
+.seal:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 50%; }
+@keyframes halo { from { scale: 1; opacity: .9; } to { scale: 1.7; opacity: 0; } }
+@keyframes seal-breathe { 50% { scale: 1.045; } }
+.gate.open .seal { animation: none; scale: 1.3; opacity: 0; pointer-events: none; }
+.gate.open .seal::after { animation: none; opacity: 0; }
+
+/* the hint: a slow silver shimmer between two fine lines */
+.seal-hint {
+  display: flex; align-items: center; gap: 14px; font: italic 400 1.08rem/1.3 var(--serif); text-align: center;
+  color: transparent; background: linear-gradient(100deg, var(--mist) 40%, #fff 50%, var(--mist) 60%) 100% 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  animation: shimmer 3.6s ease-in-out infinite; transition: opacity .5s ease;
+}
+.seal-hint::before, .seal-hint::after { content: ''; flex: none; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--silver-2)); }
+.seal-hint::after { scale: -1 1; }
+@keyframes shimmer { to { background-position: 0 0; } }
+.gate.open .card-label, .gate.open .seal-hint { opacity: 0; }
 
 /* =================== Falling feathers and glints =================== */
 .feathers { position: fixed; inset: 0; z-index: var(--z-fall); pointer-events: none; overflow: hidden; }
@@ -139,7 +198,8 @@ body:not(.revealed) .hero-text { visibility: hidden; }   /* written in after the
 .names .n1 { margin-right: 26%; }
 .names .n2 { margin-left: 26%; }
 .names .amp { font: italic 400 .36em/1.3 var(--serif); color: var(--gold); margin: -1em 0 -.75em; }
-.hero-quote { max-width: 26ch; margin: 18px auto 0; font-size: 1.1rem; font-style: italic; color: var(--silver); text-wrap: balance; }
+.hero-to { margin: 18px auto 0; font-size: 1.12rem; line-height: 1.4; font-style: italic; color: var(--silver); text-wrap: balance; }
+.hero-to strong { display: block; font: 400 2.4rem/1.25 var(--script); font-style: normal; color: var(--snow); }
 /* overlaps into the next section; its straight cut-off bottom edge fades out so it never shows as a band */
 .hero-fg {
   position: absolute; bottom: -90px; left: 50%; width: 150%; max-width: none; translate: -50% 0; pointer-events: none;
@@ -168,9 +228,9 @@ body:not(.revealed) .scroll-cue { visibility: hidden; }
 }
 .revealed .n1 { animation: ink 1.8s var(--ease-io) .1s both; }
 .revealed .n2 { animation: ink 1.8s var(--ease-io) 1s both; }
-.revealed .kicker, .revealed .names .amp, .revealed .hero-quote { animation: rise 1.2s var(--ease-out) both; }
+.revealed .kicker, .revealed .names .amp, .revealed .hero-to { animation: rise 1.2s var(--ease-out) both; }
 .revealed .names .amp { animation-delay: .8s; }
-.revealed .hero-quote { animation-delay: 2s; }
+.revealed .hero-to { animation-delay: 2s; }
 @keyframes ink { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
 
