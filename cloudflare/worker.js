@@ -1,20 +1,16 @@
 // Runs only for the page itself and the song (see run_worker_first in wrangler.jsonc).
 //
 // 1) Link previews per family. WhatsApp and Telegram read the og: tags without running any script,
-//    so ?from=gadimbayli / ?from=asadov get their own title, text and image here, on the server.
-// ponytail: family names repeated from CONFIG in index.html; keep both in step
-const FAMILIES = {
-  gadimbayli: { az: 'Qədimbəyli ailəsi', ru: 'семья Гадимбейли', en: 'the Gadimbayli family' },
-  asadov: { az: 'Əsədovlar ailəsi', ru: 'семья Асадовых', en: 'the Asadov family' },
-};
+//    so ?from=gadimbayli / ?from=asadov get their own preview image here, on the server.
+const FAMILIES = new Set(['gadimbayli', 'asadov']);
 function familyPreview(res, key) {
-  const f = FAMILIES[key];
-  const text = `27.01.2027 · Sapfir Saray, Bakı. Hörmətlə, ${f.az} · С уважением, ${f.ru} · With love, ${f.en}.`;
+  // only the image differs (it carries the family name); title stays plain and there is no description text
   const set = (value) => ({ element: (el) => el.setAttribute('content', value) });
+  const drop = { element: (el) => el.remove() };
   return new HTMLRewriter()
-    .on('meta[property="og:title"]', set(`İlham & Əsmər · Toy dəvətnaməsi · ${f.az}`))
-    .on('meta[property="og:description"]', set(text))
-    .on('meta[name="description"]', set(text))
+    .on('meta[property="og:title"]', set('İlham & Əsmər · Toy dəvətnaməsi'))
+    .on('meta[property="og:description"]', drop)
+    .on('meta[name="description"]', drop)
     .on('meta[property="og:url"]', set(`https://huselabs.az/ilham-asmar/?from=${key}`))
     .on('meta[property="og:image"]', set(`https://huselabs.az/ilham-asmar/assets/og-${key}.jpg?v=2`))
     .transform(res);
@@ -28,7 +24,7 @@ export default {
   async fetch(request, env) {
     const res = await env.ASSETS.fetch(request);
     const key = new URL(request.url).searchParams.get('from');
-    if (Object.hasOwn(FAMILIES, key) && res.headers.get('Content-Type')?.startsWith('text/html')) return familyPreview(res, key);
+    if (FAMILIES.has(key) && res.headers.get('Content-Type')?.startsWith('text/html')) return familyPreview(res, key);
 
     const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
     if (!m || res.status !== 200) return res;
