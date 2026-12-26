@@ -188,6 +188,8 @@ body:not(.revealed) .hero-text { visibility: hidden; }   /* written in after the
 .hero-to { margin: 18px auto 0; font-size: 1.12rem; line-height: 1.4; font-style: italic; color: var(--ink-2); text-wrap: balance; }
 .hero-to strong { display: block; font: 400 2.4rem/1.25 var(--script); font-style: normal; color: var(--navy); }
 /* overlaps into the next section; its straight cut-off bottom edge fades out so it never shows as a band */
+.hero-drops { position: absolute; top: 0; left: 50%; width: 118%; filter: drop-shadow(0 2px 3px rgb(40 50 110 / .3)); max-width: none; translate: -50% 0; transform-origin: 50% 0; animation: drops-sway 7s ease-in-out infinite alternate; }
+@keyframes drops-sway { from { rotate: -.5deg; } to { rotate: .5deg; } }
 .hero-fg {
   position: absolute; bottom: -90px; left: 50%; width: 150%; max-width: none; translate: -50% 0; pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 96%); mask-image: linear-gradient(180deg, #000 62%, transparent 96%);
@@ -333,6 +335,7 @@ footer { position: relative; padding: 22px; text-align: center; font-size: .72re
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* depth: foreground rises faster than the page, text fades */
+    .hero-drops { animation: drops-sway 7s ease-in-out infinite alternate, drops-lift linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
     .hero-fg { animation: fg-rise linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
     .hero-text { animation: fade-up linear both; animation-timeline: view(); animation-range: exit 0% exit 70%; }
     .closing-fg { animation: fg-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
@@ -342,6 +345,7 @@ footer { position: relative; padding: 22px; text-align: center; font-size: .72re
     .event .e-time { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
   }
 }
+@keyframes drops-lift { to { transform: translateY(-40%); opacity: .2; } }
 @keyframes fg-rise { to { transform: translateY(-18%); } }
 @keyframes fg-settle { from { transform: translateY(30%); } to { transform: none; } }
 @keyframes fade-up { to { transform: translateY(-60px); opacity: 0; } }
