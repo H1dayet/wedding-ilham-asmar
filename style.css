@@ -12,7 +12,9 @@
   --gold-deep: oklch(0.6 0.08 78);       /* same gold on the white band */
   --ink: oklch(0.26 0.045 262);          /* text on the white band */
   --ink-2: oklch(0.46 0.035 258);
-  --veil: oklch(0.17 0.045 265 / .8);
+  --veil: oklch(0.99 0.006 250 / .72);   /* frosted white over the sparkle */
+  --navy: oklch(0.32 0.1 264);           /* names, headings: navy ink on ice, like their reference */
+  --ice-bg: #e6eef8;
 
   --script: 'Great Vibes', Georgia, serif;
   --serif: 'Playfair Display', 'Didot', Georgia, serif;
@@ -31,8 +33,8 @@
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--night-950);
-  color: var(--snow);
+  background: var(--ice-bg);
+  color: var(--ink);
   font: 400 1.0625rem/1.65 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
@@ -57,104 +59,107 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
   box-shadow: 0 16px 34px -10px rgb(0 0 0 / .6), 0 0 22px -6px oklch(0.9 0.04 245 / .5), inset 0 0 0 1px oklch(0.86 0.02 255);
 }
 
-.title { font: 400 clamp(2.8rem, 12.5vw, 3.4rem)/1.15 var(--script); color: var(--ice); text-shadow: 0 0 18px oklch(0.9 0.04 245 / .35); }
+.title { font: 400 clamp(2.8rem, 12.5vw, 3.4rem)/1.15 var(--script); color: var(--navy); }
 .title::after {   /* small white baroque ornament under each heading */
   content: ''; display: block; width: 170px; height: 54px; margin: 2px auto 0;
   background: url(assets/ornament.webp) center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px oklch(0.4 0.08 262 / .55));   /* white ornament, embossed onto the light page */
 }
 
 /* =================== Step 1: language screen =================== */
 .lang-screen {
   position: fixed; inset: 0; z-index: var(--z-lang);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 24px; text-align: center;
-  background: radial-gradient(ellipse 80% 60% at 50% 40%, var(--night-900), var(--night-950)); color: var(--snow);
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, #f4f8fd, #d6e4f2); color: var(--ink);
   transition: opacity .8s, visibility 0s .8s;
 }
 .lang-screen.gone { opacity: 0; visibility: hidden; }
-.ls-names { font: 400 4.6rem/1 var(--script); color: var(--ice); text-shadow: 0 0 24px oklch(0.9 0.04 245 / .45); }
-.ls-names i { font: italic 400 .42em var(--serif); color: var(--gold); }
-.ls-title { font-size: .78rem; line-height: 2.2; letter-spacing: .32em; padding-left: .32em; text-transform: uppercase; color: var(--mist); }
+.ls-names { font: 400 4.6rem/1 var(--script); color: var(--navy); }
+.ls-names i { font: italic 400 .42em var(--serif); color: var(--gold-deep); }
+.ls-title { font-size: .78rem; line-height: 2.2; letter-spacing: .32em; padding-left: .32em; text-transform: uppercase; color: var(--ink-2); }
 .ls-title span { display: block; }
 .langs { display: grid; gap: 14px; }
 
 /* =================== The scene (fixed) =================== */
 .scene {
   position: fixed; top: 0; bottom: 0; left: 50%; width: var(--col); translate: -50% 0;
-  z-index: var(--z-scene); overflow: hidden; background: #091027;   /* = the scene's top edge */
+  z-index: var(--z-scene); overflow: hidden; background: #d6e4f2;   /* = the scene's top edge */
 }
 /* full width, pinned near the bottom: on tall phones the night sky fills above it, keeping the stage below the names */
-.scene-bg {
-  position: absolute; bottom: -6svh; width: 100%; height: auto; transform: scale(1.14); transform-origin: 50% 62%;
-  -webkit-mask-image: linear-gradient(transparent, #000 10%); mask-image: linear-gradient(transparent, #000 10%);
-}
+.scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); }   /* baroque frame down both sides, sparkle in the middle */
 .revealing .scene-bg { transform: scale(1); transition: transform 3.4s var(--ease-out) 1.2s; }
 
-/* =================== Step 2, cover: the sealed gate-fold card =================== */
-.gate {
-  position: fixed; inset: 0; z-index: var(--z-gate); overflow: hidden; perspective: 1800px;
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 16px;
-  padding: max(20px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
-  transition: opacity .9s ease .35s;
-}
-.gate::before {   /* night behind the card; fades as the doors open so the ballroom shows through */
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: #0a1536 url(assets/card-bg.webp) center / cover;   /* sapphire velvet */
+/* =================== Step 2, cover: the sealed gate-fold card, full screen =================== */
+.gate { position: fixed; inset: 0; z-index: var(--z-gate); overflow: hidden; perspective: 1800px; transition: opacity .9s ease .35s; }
+.gate::before {   /* powder blue beside the card on wide screens; fades as the doors open so the page shows through */
+  content: ''; position: absolute; inset: 0; z-index: -1; background: #cfdeed;
   transition: opacity 1.2s ease .4s;
 }
 .gate.open::before { opacity: 0; }
 .gate.gone { opacity: 0; pointer-events: none; }
 
-.card-label { display: flex; align-items: center; gap: 14px; font-size: .74rem; font-weight: 600; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: var(--silver); transition: opacity .5s ease; }
-.card-label::before, .card-label::after { content: ''; width: 5px; height: 5px; rotate: 45deg; background: var(--gold); }
+.card-label {
+  position: absolute; top: max(22px, calc(env(safe-area-inset-top) + 10px)); left: 0; right: 0; z-index: 3;
+  display: flex; justify-content: center; align-items: center; gap: 14px;
+  font-size: .74rem; font-weight: 600; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: var(--navy);
+  text-shadow: 0 0 10px #fff, 0 0 4px #fff; transition: opacity .5s ease;
+}
+.card-label::before, .card-label::after { content: ''; width: 5px; height: 5px; rotate: 45deg; background: var(--gold-deep); }
 
-.card { position: relative; height: min(100%, 860px, (100vw - 32px) * 2); aspect-ratio: 1 / 2; transform-style: preserve-3d; }   /* the art is 1:2 */
+.card { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--col); translate: -50% 0; transform-style: preserve-3d; }
 .door {
-  position: absolute; top: 0; bottom: 0; width: 50%;
-  background: url(assets/card-front.webp) 0 0 / 200% 100%;   /* one card image; each door shows its half */
-  box-shadow: 0 30px 60px -24px rgb(0 0 0 / .75);
+  position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden;
   transition: transform 1.7s cubic-bezier(.6, .05, .25, 1) .3s, filter 1.7s ease .3s;
 }
-.door.l { left: 0; transform-origin: 0 50%; border-radius: 4px 0 0 4px; }
-.door.r { right: 0; transform-origin: 100% 50%; border-radius: 0 4px 4px 0; background-position: 100% 0; }
-.gate.open .door.l { transform: rotateY(-108deg); filter: brightness(.75); }
-.gate.open .door.r { transform: rotateY(108deg); filter: brightness(.75); }
+.door::before {   /* one card image across both doors; each door shows its half */
+  content: ''; position: absolute; top: 0; bottom: 0; width: 200%;
+  background: url(assets/card-front.webp) center / cover;
+}
+.door.l { left: 0; transform-origin: 0 50%; }
+.door.r { right: 0; transform-origin: 100% 50%; }
+.door.l::before { left: 0; }
+.door.r::before { right: 0; }
+.gate.open .door.l { transform: rotateY(-108deg); filter: brightness(.85); box-shadow: 0 30px 60px -20px rgb(20 40 90 / .5); }
+.gate.open .door.r { transform: rotateY(108deg); filter: brightness(.85); box-shadow: 0 30px 60px -20px rgb(20 40 90 / .5); }
 
-/* the sapphire wax seal over the seam */
+/* the pearl wax seal over the seam */
 .seal {
-  position: absolute; left: 50%; top: 49.4%; translate: -50% -50%; z-index: 2;   /* centred in the card's crystal ring */
+  position: absolute; left: 50%; top: 49.5%; translate: -50% -50%; z-index: 2;   /* centred in the card's empty middle */
   container-type: inline-size;
   display: grid; place-items: center; width: 40%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   animation: seal-breathe 3.2s ease-in-out infinite;
   transition: scale .45s var(--ease-out), opacity .45s ease;
 }
-.seal img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgb(8 16 50 / .35)); }
-.mono { position: relative; font: 400 27cqw/1 var(--script); color: #eef1f7; letter-spacing: -.02em; padding: .1em .02em 0 0; text-shadow: 0 1.5px 0 rgb(0 0 30 / .55), 0 -1px 0 rgb(255 255 255 / .5); }   /* silver, like the stamp's border */
+.seal img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 10px rgb(30 50 100 / .3)); }
+.mono { position: relative; font: 400 26cqw/1 var(--script); color: var(--navy); letter-spacing: -.02em; padding: .1em .02em 0 0; text-shadow: 0 1px 0 rgb(255 255 255 / .9); }   /* navy on the mother-of-pearl, like their reference */
 .seal::after {   /* the "touch me" ring */
-  content: ''; position: absolute; inset: 12%; border-radius: 50%; border: 1.5px solid oklch(0.5 0.1 262 / .75); pointer-events: none;
+  content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 1.5px solid oklch(0.45 0.1 262 / .7); pointer-events: none;
   animation: halo 2.6s ease-out infinite;
 }
-.seal:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 50%; }
-@keyframes halo { from { scale: 1; opacity: .9; } to { scale: 1.7; opacity: 0; } }
+.seal:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 6px; border-radius: 50%; }
+@keyframes halo { from { scale: 1; opacity: .9; } to { scale: 1.6; opacity: 0; } }
 @keyframes seal-breathe { 50% { scale: 1.045; } }
 .gate.open .seal { animation: none; scale: 1.3; opacity: 0; pointer-events: none; }
 .gate.open .seal::after { animation: none; opacity: 0; }
 
-/* the hint: a slow silver shimmer between two fine lines */
+/* the hint: a slow sapphire shimmer between two fine lines, haloed in white so it reads over the scrolls */
 .seal-hint {
-  display: flex; align-items: center; gap: 14px; font: italic 400 1.08rem/1.3 var(--serif); text-align: center;
-  color: transparent; background: linear-gradient(100deg, var(--mist) 40%, #fff 50%, var(--mist) 60%) 100% 0 / 260% 100%;
+  position: absolute; left: 0; right: 0; bottom: max(30px, calc(env(safe-area-inset-bottom) + 16px)); z-index: 3;
+  display: flex; justify-content: center; align-items: center; gap: 14px; font: italic 500 1.1rem/1.3 var(--serif); text-align: center;
+  color: transparent; background: linear-gradient(100deg, var(--navy) 40%, oklch(0.62 0.13 250) 50%, var(--navy) 60%) 100% 0 / 260% 100%;
   -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px #fff);
   animation: shimmer 3.6s ease-in-out infinite; transition: opacity .5s ease;
 }
-.seal-hint::before, .seal-hint::after { content: ''; flex: none; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--silver-2)); }
+.seal-hint::before, .seal-hint::after { content: ''; flex: none; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--navy)); }
 .seal-hint::after { scale: -1 1; }
 @keyframes shimmer { to { background-position: 0 0; } }
 .gate.open .card-label, .gate.open .seal-hint { opacity: 0; }
 
 /* =================== Falling feathers and glints =================== */
 .feathers { position: fixed; inset: 0; z-index: var(--z-fall); pointer-events: none; overflow: hidden; }
-.feathers img { position: absolute; top: 0; opacity: .85; animation: fall linear infinite; }
+.feathers img { position: absolute; top: 0; opacity: .9; animation: fall linear infinite; filter: drop-shadow(0 1px 2px oklch(0.4 0.08 262 / .35)); }
 .feathers .glint { animation-name: fall, twinkle; }   /* durations set per glint in script.js */
 @keyframes fall {
   from { transform: translate3d(0, -10vh, 0) rotate3d(.4, 1, .2, 0deg); }
@@ -170,19 +175,19 @@ section { position: relative; padding: 88px 26px; text-align: center; }
 .hero { height: 100svh; min-height: 620px; padding: 0; z-index: 2; }
 .hero-swag { position: absolute; top: -3%; left: 50%; width: 122%; max-width: none; translate: -50% 0; }
 .hero-text { position: relative; padding-top: clamp(104px, 17svh, 170px); }
-/* soft dark halo: the names stay legible over light beams and crystals */
+/* soft white halo: the names stay crisp over the sparkle */
 .hero-text::before { content: ''; position: absolute; inset: 18% -4% -12%; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, oklch(0.17 0.045 265 / .75), oklch(0.17 0.045 265 / .35) 60%, transparent); }
+  background: radial-gradient(closest-side, oklch(1 0 0 / .7), oklch(1 0 0 / .3) 60%, transparent); }
 body:not(.revealed) .hero-text { visibility: hidden; }   /* written in after the opening, not glimpsed before the music box opens */
-.kicker { font-size: .88rem; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); padding-left: .34em; }
-.names { display: flex; flex-direction: column; font: 400 clamp(3.3rem, min(19vw, 9.6svh), 5.2rem)/1 var(--script); color: var(--ice); margin-top: 6px; text-shadow: 0 0 22px oklch(0.9 0.04 245 / .5); }
+.kicker { font-size: .88rem; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-deep); padding-left: .34em; }
+.names { display: flex; flex-direction: column; font: 400 clamp(3.3rem, min(19vw, 9.6svh), 5.2rem)/1 var(--script); color: var(--navy); margin-top: 6px; text-shadow: 0 1px 0 #fff; }
 .names .n1, .names .n2 { display: block; padding: .32em .35em .18em; }   /* tall top: the dot of İ and the top of Ə sit above the letters, and the ink mask clips anything outside the box */
 /* diagonal: groom steps up-left, bride down-right */
 .names .n1 { margin-right: 26%; }
 .names .n2 { margin-left: 26%; }
-.names .amp { font: italic 400 .36em/1.3 var(--serif); color: var(--gold); margin: -1em 0 -.75em; }
-.hero-to { margin: 18px auto 0; font-size: 1.12rem; line-height: 1.4; font-style: italic; color: var(--silver); text-wrap: balance; }
-.hero-to strong { display: block; font: 400 2.4rem/1.25 var(--script); font-style: normal; color: var(--snow); }
+.names .amp { font: italic 400 .36em/1.3 var(--serif); color: var(--gold-deep); margin: -1em 0 -.75em; }
+.hero-to { margin: 18px auto 0; font-size: 1.12rem; line-height: 1.4; font-style: italic; color: var(--ink-2); text-wrap: balance; }
+.hero-to strong { display: block; font: 400 2.4rem/1.25 var(--script); font-style: normal; color: var(--navy); }
 /* overlaps into the next section; its straight cut-off bottom edge fades out so it never shows as a band */
 .hero-fg {
   position: absolute; bottom: -90px; left: 50%; width: 150%; max-width: none; translate: -50% 0; pointer-events: none;
@@ -193,9 +198,9 @@ body:not(.revealed) .hero-text { visibility: hidden; }   /* written in after the
   position: absolute; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); translate: -50% 0;
   display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 18px 5px; border-radius: 999px;
   font-size: .68rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; padding-left: calc(18px + .24em);
-  color: var(--ice); text-decoration: none; white-space: nowrap;
-  background: oklch(0.17 0.045 265 / .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  box-shadow: 0 6px 18px -8px rgb(0 0 0 / .5), inset 0 0 0 1px oklch(0.86 0.012 255 / .25);
+  color: var(--navy); text-decoration: none; white-space: nowrap;
+  background: oklch(1 0 0 / .65); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px -8px rgb(30 50 100 / .35), inset 0 0 0 1px oklch(0.6 0.05 258 / .25);
 }
 .scroll-cue svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.6s var(--ease-io) infinite; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
@@ -217,14 +222,12 @@ body:not(.revealed) .scroll-cue { visibility: hidden; }
 @keyframes ink { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
 
-/* ---------- Paper: a dark translucent veil so the ballroom glows through ---------- */
+/* ---------- Paper: a frosted veil so the sparkle glows through ---------- */
 .paper { background: linear-gradient(180deg, transparent, var(--veil) 140px, var(--veil) calc(100% - 140px), transparent); }
 .verse { max-width: 30ch; margin: 18px auto 0; font-size: 1.4rem; line-height: 1.55; font-style: italic; text-wrap: pretty; }
 
-/* ---------- Date: frosted crystal band (the one light section) ---------- */
-.date { background: oklch(0.97 0.008 255 / .95); color: var(--ink); margin: 72px 0 40px; }
-.date .title { color: var(--sapphire); text-shadow: none; }
-.date .title::after { filter: drop-shadow(0 0 1px oklch(0.42 0.09 262 / .6)) brightness(.7); }   /* white ornament made visible on white */
+/* ---------- Date: frosted crystal band ---------- */
+.date { background: oklch(0.99 0.006 250 / .92); box-shadow: 0 0 0 1px oklch(0.8 0.03 255 / .5); color: var(--ink); margin: 72px 0 40px; }
 .cal { max-width: 300px; margin: 18px auto 44px; }
 .cal-head { font-size: .8rem; letter-spacing: .35em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 16px; padding-left: .35em; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 8px; font-variant-numeric: lining-nums tabular-nums; }
@@ -242,32 +245,32 @@ body:not(.revealed) .scroll-cue { visibility: hidden; }
 .date .verse { color: var(--ink); }
 
 /* ---------- Venue ---------- */
-.v-day { font-style: italic; color: var(--mist); margin-top: 4px; }
+.v-day { font-style: italic; color: var(--ink-2); margin-top: 4px; }
 .event { margin: 26px 0 34px; }
-.event .e-title { font-size: .76rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); padding-left: .3em; }
-.event .e-time { font: 400 clamp(4rem, 22vw, 5.4rem)/1 var(--serif); letter-spacing: -.02em; margin: 6px 0 2px; font-variant-numeric: lining-nums; }
-.event .e-place { font: 400 2.6rem/1.2 var(--script); color: var(--ice); }
-.event .e-addr { color: var(--mist); }
-.map { height: 300px; margin-bottom: 30px; border-radius: 160px 160px 18px 18px; overflow: hidden; box-shadow: 0 0 30px -6px oklch(0.9 0.04 245 / .35); border: 5px solid var(--silver); }
+.event .e-title { font-size: .76rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); padding-left: .3em; }
+.event .e-time { font: 400 clamp(4rem, 22vw, 5.4rem)/1 var(--serif); letter-spacing: -.02em; margin: 6px 0 2px; font-variant-numeric: lining-nums; color: var(--navy); }
+.event .e-place { font: 400 2.6rem/1.2 var(--script); color: var(--navy); }
+.event .e-addr { color: var(--ink-2); }
+.map { height: 300px; margin-bottom: 30px; border-radius: 160px 160px 18px 18px; overflow: hidden; box-shadow: 0 10px 30px -10px oklch(0.4 0.08 262 / .35); border: 5px solid #fff; }
 .map iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.7); }
 
-/* ---------- Closing: back out into the ballroom ---------- */
+/* ---------- Closing ---------- */
 .closing { min-height: 100svh; padding: 15svh 22px 0; overflow: hidden; }
 /* wreath with «Təşəkkürlər» written in the middle of the ring */
 .wreath { position: relative; width: min(88vw, 400px); aspect-ratio: 1; }
-.wreath > img { width: 100%; height: 100%; object-fit: contain; }
+.wreath > img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px oklch(0.4 0.08 262 / .35)); }
 .wreath-text { position: absolute; inset: 20%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .closing-wreath { margin: 0 auto; width: min(88vw, 380px); }
 .closing-wreath .wreath-text { inset: 24% 22%; }
-.thanks { font: 400 clamp(2rem, 9.6vw, 2.6rem)/1.1 var(--script); color: var(--ice); white-space: nowrap; text-shadow: 0 0 18px oklch(0.9 0.04 245 / .45); }
-.regards { margin-top: 14px; font-size: .74rem; font-style: normal; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); padding-left: .24em; }
-.sig { margin-top: 2px; font: 400 2rem/1.2 var(--script); font-style: normal; color: var(--ice); text-wrap: balance; }
+.thanks { font: 400 clamp(2rem, 9.6vw, 2.6rem)/1.1 var(--script); color: var(--navy); white-space: nowrap; }
+.regards { margin-top: 14px; font-size: .74rem; font-style: normal; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-deep); padding-left: .24em; }
+.sig { margin-top: 2px; font: 400 2rem/1.2 var(--script); font-style: normal; color: var(--navy); text-wrap: balance; }
 .closing-note {
   position: relative; z-index: 1; max-width: 32ch; margin: 18px auto 0; padding: 16px 20px; border-radius: 18px;
   font-style: italic; background: var(--veil); text-wrap: pretty;
 }
 .closing-fg { position: absolute; bottom: -3%; left: 50%; width: 150%; max-width: none; translate: -50% 0; }
-footer { position: relative; padding: 22px; text-align: center; font-size: .72rem; letter-spacing: .3em; color: var(--silver-2); background: var(--night-950); }
+footer { position: relative; padding: 22px; text-align: center; font-size: .72rem; letter-spacing: .3em; color: var(--ink-2); background: var(--ice-bg); }
 
 /* ---------- Music ---------- */
 .music {
