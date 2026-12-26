@@ -173,7 +173,6 @@ section { position: relative; padding: 88px 26px; text-align: center; }
 
 /* ---------- Hero: the ballroom itself ---------- */
 .hero { height: 100svh; min-height: 620px; padding: 0; z-index: 2; }
-.hero-swag { position: absolute; top: -3%; left: 50%; width: 122%; max-width: none; translate: -50% 0; }
 .hero-text { position: relative; padding-top: clamp(104px, 17svh, 170px); }
 /* soft white halo: the names stay crisp over the sparkle */
 .hero-text::before { content: ''; position: absolute; inset: 18% -4% -12%; z-index: -1; pointer-events: none;
@@ -333,9 +332,8 @@ footer { position: relative; padding: 22px; text-align: center; font-size: .72re
 /* =================== Scroll-driven motion (progressive enhancement) =================== */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* depth: foreground rises faster than the page, the crystal swag lifts away */
+    /* depth: foreground rises faster than the page, text fades */
     .hero-fg { animation: fg-rise linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .hero-swag { animation: swag-lift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
     .hero-text { animation: fade-up linear both; animation-timeline: view(); animation-range: exit 0% exit 70%; }
     .closing-fg { animation: fg-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .closing-wreath { animation: bloom linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
@@ -346,7 +344,6 @@ footer { position: relative; padding: 22px; text-align: center; font-size: .72re
 }
 @keyframes fg-rise { to { transform: translateY(-18%); } }
 @keyframes fg-settle { from { transform: translateY(30%); } to { transform: none; } }
-@keyframes swag-lift { to { transform: translateY(-40%); opacity: .2; } }
 @keyframes fade-up { to { transform: translateY(-60px); opacity: 0; } }
 @keyframes bloom { from { scale: .78; opacity: .1; rotate: -8deg; } to { scale: 1; opacity: 1; rotate: 0deg; } }
 @keyframes grow-center { from { clip-path: inset(0 50% 0 50%); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
