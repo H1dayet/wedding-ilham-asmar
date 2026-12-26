@@ -40,6 +40,11 @@ const L = {
   },
 };
 
+// ---- RSVP (hoisted refs: apply() fills the form's texts) ----
+const form = $('#rsvpForm');
+const STORE = 'rsvp-ilham-asmar';
+const remembered = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } };
+
 let lang = 'az';
 let T = C.text.az;
 let timer;
@@ -65,11 +70,15 @@ function apply(chosen) {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = vals[el.dataset.t] ?? ''; });
   $('#map').title = T.mapTitle;
   $('#open').ariaLabel = T.sealHint;
+  form.elements.comment.placeholder = T.rsvpCommentPh;
+  form.elements.family.value = C.families[params.get('from')] && params.get('from') !== 'both' ? params.get('from') : '';
+  if (remembered()) showDone(remembered());
 
   // personal link: ?to=Name replaces "Qonağımız"; Russian drops "Дорогой", which would need the guest's gender
   const to = params.get('to');
   if (to) {
     $('#guest').textContent = to.slice(0, 60);
+    if (!form.elements.name.value) form.elements.name.value = to.slice(0, 80);   // the guest's name, ready in the RSVP form
     if (lang === 'ru') $('#dear').remove();
   }
 
@@ -188,3 +197,58 @@ function tick() {
   set('#m', pad(Math.floor(ms / 6e4) % 60));
   set('#s', pad(Math.floor(ms / 1e3) % 60));
 }
+
+// ---- RSVP ----
+const ifYes = $('.if-yes');
+const msg = $('.rsvp-msg');
+const done = $('.rsvp-done');
+const nudge = $('#rsvpNudge');
+
+function showDone(r) {
+  $('.rsvp-thanks').textContent = (r.attending === 'yes' ? T.rsvpThanksYes : T.rsvpThanksNo).replace('{name}', r.name);
+  form.hidden = true;
+  done.hidden = false;
+  updateNudge();
+}
+
+form.addEventListener('change', (e) => {
+  if (e.target.name === 'attending') ifYes.hidden = e.target.value !== 'yes';
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = new FormData(form);
+  const name = String(data.get('name') || '').trim();
+  if (!name) { msg.textContent = T.rsvpErrName; form.elements.name.focus(); return; }
+  if (!data.get('attending')) { msg.textContent = T.rsvpErrChoice; return; }
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true;
+  btn.textContent = T.rsvpSending;
+  msg.textContent = '';
+  try {
+    const res = await fetch(C.rsvpUrl, { method: 'POST', body: new URLSearchParams(data) });
+    if (!res.ok) throw new Error(res.status);
+    const r = { name, attending: data.get('attending') };
+    try { localStorage.setItem(STORE, JSON.stringify(r)); } catch {}
+    showDone(r);
+  } catch {
+    msg.textContent = T.rsvpErrNet;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = T.rsvpSend;
+  }
+});
+
+$('#rsvpEdit').addEventListener('click', () => {
+  done.hidden = true;
+  form.hidden = false;
+  form.elements.name.focus();
+});
+
+// Floating reminder: after the hero, hidden while the form is on screen or once answered
+let rsvpInView = false;
+function updateNudge() {
+  nudge.hidden = !!remembered() || rsvpInView || !document.body.classList.contains('revealed') || scrollY < innerHeight * 0.6;
+}
+new IntersectionObserver(([e]) => { rsvpInView = e.isIntersecting; updateNudge(); }).observe($('#rsvp'));
+addEventListener('scroll', updateNudge, { passive: true });

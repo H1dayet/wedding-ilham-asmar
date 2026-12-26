@@ -270,6 +270,52 @@ body:not(.revealed) .scroll-cue { visibility: hidden; }
   font-style: italic; background: var(--veil); text-wrap: pretty;
 }
 .closing-fg { position: absolute; bottom: -3%; left: 50%; width: 150%; max-width: none; translate: -50% 0; }
+/* ---------- RSVP ---------- */
+.rsvp > * { max-width: 420px; margin-inline: auto; }
+.rsvp-lead { font-style: italic; font-size: 1.12rem; line-height: 1.55; color: var(--ink-2); margin: 4px auto 28px; }
+#rsvpForm { display: grid; gap: 20px; text-align: left; }
+#rsvpForm[hidden] { display: none; }
+.field { display: grid; gap: 6px; }
+.field > span, .choice legend { font-weight: 600; font-size: 1.02rem; color: var(--navy); }
+.field em { font-weight: 400; color: var(--ink-2); }
+.field input, .field select, .field textarea {
+  width: 100%; font: 16px/1.4 var(--serif); font-size: 1.08rem; color: var(--ink);   /* ≥16px stops iOS zooming in */
+  padding: 12px 14px; border: 1px solid oklch(0.75 0.04 262); border-radius: 12px; background: rgb(255 255 255 / .85);
+}
+.field textarea { resize: vertical; min-height: 84px; }
+.field :focus, .choice input:focus-visible + span { outline: 2px solid var(--navy); outline-offset: 2px; }
+.choice { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.choice legend { margin-bottom: 8px; padding: 0; }
+.choice label { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span {
+  display: block; padding: 13px 16px; border: 1px solid oklch(0.75 0.04 262); border-radius: 999px;
+  background: rgb(255 255 255 / .85); text-align: center; font-size: 1.06rem; transition: background .2s, color .2s;
+}
+.choice input:checked + span { background: var(--night-900); border-color: var(--night-900); color: var(--snow); }
+.if-yes { display: grid; gap: 20px; }
+.if-yes[hidden] { display: none; }
+.if-yes:not([hidden]) { animation: rsvp-rise .5s var(--ease-out); }
+@keyframes rsvp-rise { from { opacity: 0; transform: translateY(-8px); } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+#rsvpForm .btn { justify-self: center; margin-top: 4px; }
+#rsvpForm .btn:disabled { opacity: .6; }
+.rsvp-msg { min-height: 1.4em; text-align: center; color: #a33a3a; }
+.rsvp-done { padding: 24px 18px; border-radius: 18px; background: rgb(255 255 255 / .8); box-shadow: 0 0 0 1px oklch(0.8 0.03 255 / .6); }
+.rsvp-done[hidden] { display: none; }
+.rsvp-thanks { font-size: 1.25rem; font-style: italic; color: var(--navy); }
+.rsvp-edit { margin-top: 10px; background: none; border: 0; color: var(--gold-deep); font: 1rem var(--serif); text-decoration: underline; cursor: pointer; }
+
+/* floating reminder, bottom-left (music is bottom-right) */
+.rsvp-nudge {
+  position: fixed; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: var(--z-music);
+  padding: 13px 18px; border-radius: 999px; background: var(--night-900); color: var(--snow);
+  font: 600 .8rem/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+  box-shadow: 0 6px 18px rgb(20 30 70 / .35), inset 0 0 0 1px oklch(0.86 0.012 255 / .35);
+  transition: opacity .4s, transform .4s var(--ease-out);
+}
+.rsvp-nudge[hidden] { display: block; opacity: 0; transform: translateY(20px); pointer-events: none; }
+
 footer { position: relative; padding: 22px; text-align: center; font-size: .72rem; letter-spacing: .3em; color: var(--ink-2); background: var(--ice-bg); }
 
 /* ---------- Music ---------- */

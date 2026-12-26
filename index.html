@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/card-front.webp">
 <link rel="preload" as="image" href="assets/scene.webp">
-<link rel="stylesheet" href="style.css?v=10"><!-- bump ?v= on every change so phones skip their cached copy -->
+<link rel="stylesheet" href="style.css?v=11"><!-- bump ?v= on every change so phones skip their cached copy -->
 
 <script>
 // ===== EDIT ONLY THIS BLOCK =====
@@ -33,6 +33,7 @@ const CONFIG = {
   date: '2027-01-27T18:00:00+04:00',   // 27 January 2027, 18:00
   timeZone: 'Asia/Baku',
   mapQuery: 'Sapfir Saray, Bakı',     // what you'd type into Google Maps (not shown to guests)
+  rsvpUrl: 'https://huselabs.az/ilham-asmar/api/rsvp',   // answers are saved by cloudflare/worker.js (D1)
   music: 'assets/music.mp3',          // Tchaikovsky, Sleeping Beauty Waltz; the file is already cut to start at 0:34 of the original
   musicStart: 0,                       // seconds into the file to start from
   // Who signs the closing. Two links: ?from=gadimbayli and ?from=asadov (add &to=Name as usual). No ?from= signs both.
@@ -62,6 +63,25 @@ const CONFIG = {
       married: 'Biz artıq ailəyik! Sevincimizi bizimlə bölüşdüyünüz üçün təşəkkür edirik.',
       musicOff: 'Musiqini dayandır',
       musicOn: 'Musiqini aç',
+      rsvpTitle: 'İştirakınızı təsdiqləyin',
+      rsvpLead: 'Zəhmət olmasa, bir neçə suala cavab verin — bu, bir dəqiqədən az vaxt aparacaq və hazırlıqda bizə çox kömək edəcək.',
+      rsvpName: 'Adınız və soyadınız',
+      rsvpComing: 'Gələ biləcəksinizmi?',
+      rsvpYes: 'Bəli, məmnuniyyətlə',
+      rsvpNo: 'Təəssüf ki, gələ bilməyəcəm',
+      rsvpGuests: 'Sizinlə birlikdə neçə nəfər olacaq?',
+      rsvpComment: 'Şərh',
+      rsvpOptional: '(istəyə bağlı)',
+      rsvpCommentPh: 'Arzu və ya suallarınız',
+      rsvpSend: 'Cavabı göndər',
+      rsvpSending: 'Göndərilir…',
+      rsvpErrName: 'Zəhmət olmasa, adınızı yazın.',
+      rsvpErrChoice: 'Zəhmət olmasa, gələ biləcəyinizi seçin.',
+      rsvpErrNet: 'Göndərmək alınmadı. İnterneti yoxlayıb yenidən cəhd edin.',
+      rsvpThanksYes: 'Təşəkkür edirik, {name}! Cavabınız qəbul olundu — sizi 27 yanvarda gözləyirik.',
+      rsvpThanksNo: 'Bildirdiyiniz üçün təşəkkür edirik, {name}. Sizin üçün darıxacağıq!',
+      rsvpEdit: 'Cavabı dəyiş',
+      rsvpNudge: 'İştirakı təsdiqləyin',
     },
     ru: {
       pageTitle: 'Ильхам & Асмер · Свадебное приглашение',
@@ -83,6 +103,25 @@ const CONFIG = {
       married: 'Теперь мы семья! Спасибо, что разделили с нами эту радость.',
       musicOff: 'Выключить музыку',
       musicOn: 'Включить музыку',
+      rsvpTitle: 'Подтвердите присутствие',
+      rsvpLead: 'Пожалуйста, ответьте на пару вопросов — это займёт меньше минуты и очень поможет нам всё подготовить.',
+      rsvpName: 'Ваше имя и фамилия',
+      rsvpComing: 'Вы сможете прийти?',
+      rsvpYes: 'Да, с радостью',
+      rsvpNo: 'К сожалению, не смогу',
+      rsvpGuests: 'Сколько гостей, включая вас?',
+      rsvpComment: 'Комментарий',
+      rsvpOptional: '(необязательно)',
+      rsvpCommentPh: 'Пожелания или вопросы',
+      rsvpSend: 'Отправить ответ',
+      rsvpSending: 'Отправляем…',
+      rsvpErrName: 'Пожалуйста, укажите ваше имя.',
+      rsvpErrChoice: 'Пожалуйста, выберите, сможете ли вы прийти.',
+      rsvpErrNet: 'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.',
+      rsvpThanksYes: 'Спасибо, {name}! Ваш ответ получен — ждём вас 27 января.',
+      rsvpThanksNo: 'Спасибо, {name}, что сообщили. Нам будет вас не хватать!',
+      rsvpEdit: 'Изменить ответ',
+      rsvpNudge: 'Подтвердить присутствие',
     },
     en: {
       pageTitle: 'Ilham & Asmar · Wedding invitation',
@@ -104,6 +143,25 @@ const CONFIG = {
       married: 'We are a family now! Thank you for sharing our joy.',
       musicOff: 'Pause music',
       musicOn: 'Play music',
+      rsvpTitle: 'Kindly reply',
+      rsvpLead: 'Please answer a couple of questions — it takes less than a minute and helps us a lot with the preparations.',
+      rsvpName: 'Your full name',
+      rsvpComing: 'Will you be able to attend?',
+      rsvpYes: 'Yes, with pleasure',
+      rsvpNo: 'Sorry, I can’t make it',
+      rsvpGuests: 'How many guests, including you?',
+      rsvpComment: 'Comment',
+      rsvpOptional: '(optional)',
+      rsvpCommentPh: 'Wishes or questions',
+      rsvpSend: 'Send reply',
+      rsvpSending: 'Sending…',
+      rsvpErrName: 'Please enter your name.',
+      rsvpErrChoice: 'Please choose whether you can attend.',
+      rsvpErrNet: 'Couldn’t send. Please check your connection and try again.',
+      rsvpThanksYes: 'Thank you, {name}! Your reply is in — we look forward to seeing you on 27 January.',
+      rsvpThanksNo: 'Thank you for letting us know, {name}. We will miss you!',
+      rsvpEdit: 'Change reply',
+      rsvpNudge: 'RSVP',
     },
   },
 };
@@ -185,6 +243,44 @@ const CONFIG = {
       <a class="btn" id="directions" target="_blank" rel="noopener" data-t="directions"></a>
     </section>
 
+    <!-- RSVP: each answer is saved with the family link it came from (?from=), so each family sees its own guests -->
+    <section class="rsvp" id="rsvp">
+      <h2 class="title" data-t="rsvpTitle"></h2>
+      <p class="rsvp-lead" data-t="rsvpLead"></p>
+      <form id="rsvpForm" novalidate>
+        <label class="field">
+          <span data-t="rsvpName"></span>
+          <input name="name" maxlength="80" autocomplete="name" required>
+        </label>
+        <fieldset class="choice">
+          <legend data-t="rsvpComing"></legend>
+          <label><input type="radio" name="attending" value="yes" required><span data-t="rsvpYes"></span></label>
+          <label><input type="radio" name="attending" value="no"><span data-t="rsvpNo"></span></label>
+        </fieldset>
+        <div class="if-yes" hidden>
+          <label class="field">
+            <span data-t="rsvpGuests"></span>
+            <select name="guests">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            </select>
+          </label>
+          <label class="field">
+            <span><span data-t="rsvpComment"></span> <em data-t="rsvpOptional"></em></span>
+            <textarea name="comment" maxlength="500" rows="3"></textarea>
+          </label>
+        </div>
+        <input type="hidden" name="family">
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit" data-t="rsvpSend"></button>
+        <p class="rsvp-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="rsvp-done" hidden>
+        <p class="rsvp-thanks"></p>
+        <button class="rsvp-edit" type="button" id="rsvpEdit" data-t="rsvpEdit"></button>
+      </div>
+    </section>
+
   </div>
 
   <!-- Closing: back out into the ballroom -->
@@ -205,11 +301,12 @@ const CONFIG = {
   <footer><span data-t="initials"></span> · <span data-t="dateDots"></span></footer>
 </main>
 
+<a class="rsvp-nudge" id="rsvpNudge" href="#rsvp" data-t="rsvpNudge" hidden></a>
 <button class="music" id="music" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm11-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z"/></svg>
 </button>
 <audio id="audio" loop preload="none"></audio>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
