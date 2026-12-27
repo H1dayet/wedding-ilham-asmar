@@ -135,7 +135,9 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
   transition: scale .45s var(--ease-out), opacity .45s ease;
 }
 .seal img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 10px rgb(30 50 100 / .3)); }
-.mono { position: relative; font: 400 26cqw/1 var(--script); color: var(--navy); letter-spacing: -.02em; padding: .1em .02em 0 0; text-shadow: 0 1px 0 rgb(255 255 255 / .9); }   /* navy on the mother-of-pearl, like their reference */
+.mono { position: relative; display: flex; align-items: baseline; gap: .1em; font: 400 24cqw/1 var(--script); color: var(--navy); padding-top: .1em; text-shadow: 0 1px 0 rgb(255 255 255 / .9); }   /* İ & Ə side by side, like the language screen */
+.mono b { font-weight: 400; }
+.mono i { font: italic 400 .4em/1 var(--serif); color: var(--gold-deep); translate: 0 -.3em; }
 .seal::after {   /* the "touch me" ring */
   content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 1.5px solid oklch(0.45 0.1 262 / .7); pointer-events: none;
   animation: halo 2.6s ease-out infinite;

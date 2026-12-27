@@ -61,7 +61,7 @@ function apply(chosen) {
   const vals = {
     ...T, groom, bride,
     initials: `${groom[0]}&${bride[0]}`,
-    mono: groom[0] + bride[0],
+    mono1: groom[0], mono2: bride[0],
     families: (C.families[params.get('from')] || C.families.both)[lang],
     dateDots,
     dateLong: l.long(l.weekdays[dow], dd, l.month[mo - 1], y),

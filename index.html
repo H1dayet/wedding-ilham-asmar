@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/card-front.webp">
 <link rel="preload" as="image" href="assets/scene.webp">
-<link rel="stylesheet" href="style.css?v=21"><!-- bump ?v= on every change so phones skip their cached copy -->
+<link rel="stylesheet" href="style.css?v=22"><!-- bump ?v= on every change so phones skip their cached copy -->
 
 <script>
 // ===== EDIT ONLY THIS BLOCK =====
@@ -196,7 +196,7 @@ const CONFIG = {
     <div class="door r" aria-hidden="true"></div>
     <button class="seal" id="open">
       <img src="assets/seal.webp" alt="">
-      <span class="mono" data-t="mono"></span>
+      <span class="mono"><b data-t="mono1"></b><i>&amp;</i><b data-t="mono2"></b></span>
     </button>
   </div>
   <p class="seal-hint" data-t="sealHint"></p>
@@ -295,7 +295,7 @@ const CONFIG = {
   <section class="closing">
     <div class="closing-seal" aria-hidden="true">
       <img src="assets/seal.webp" alt="" loading="lazy">
-      <span class="mono" data-t="mono"></span>
+      <span class="mono"><b data-t="mono1"></b><i>&amp;</i><b data-t="mono2"></b></span>
     </div>
     <div class="closing-note">
       <p data-t="closing"></p>
@@ -313,6 +313,6 @@ const CONFIG = {
 </button>
 <audio id="audio" loop preload="none"></audio>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
