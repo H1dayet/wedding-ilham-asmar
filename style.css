@@ -172,7 +172,7 @@ main { position: relative; z-index: var(--z-page); max-width: 480px; margin: 0 a
 section { position: relative; padding: 88px 26px; text-align: center; }
 
 /* ---------- Hero: the ballroom itself ---------- */
-.hero { height: 100svh; min-height: 620px; padding: 0; z-index: 2; }
+.hero { min-height: max(100svh, 620px); padding: 0 0 120px; z-index: 2; }   /* grows when the intro text is long (RU), the scroll cue stays below it */
 .hero-text { position: relative; padding-top: clamp(104px, 17svh, 170px); }
 /* soft white halo: the names stay crisp over the sparkle */
 .hero-text::before { content: ''; position: absolute; inset: 18% -4% -12%; z-index: -1; pointer-events: none;
@@ -186,6 +186,9 @@ body:not(.revealed) .hero-text { visibility: hidden; }   /* written in after the
 .names .n2 { margin-left: 26%; }
 .names .amp { font: italic 400 .36em/1.3 var(--serif); color: var(--gold-deep); margin: -1em 0 -.75em; }
 .hero-to { margin: 18px auto 0; font-size: 1.12rem; line-height: 1.4; font-style: italic; color: var(--ink-2); text-wrap: balance; }
+.hero-intro { max-width: 34ch; margin: 14px auto 0; padding: 0 24px; font-size: .95rem; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.hero-intro p + p { margin-top: 8px; }
+.hero-intro .lead { font-size: 1.08rem; font-style: italic; color: var(--navy); }
 .hero-to strong { display: block; font: 400 2.4rem/1.25 var(--script); font-style: normal; color: var(--navy); }
 /* overlaps into the next section; its straight cut-off bottom edge fades out so it never shows as a band */
 .hero-drops { position: absolute; top: 0; left: 50%; width: 118%; filter: drop-shadow(0 2px 3px rgb(40 50 110 / .3)); max-width: none; translate: -50% 0; transform-origin: 50% 0; animation: drops-sway 7s ease-in-out infinite alternate; }
@@ -220,6 +223,7 @@ body:not(.revealed) .scroll-cue { visibility: hidden; }
 .revealed .kicker, .revealed .names .amp, .revealed .hero-to { animation: rise 1.2s var(--ease-out) both; }
 .revealed .names .amp { animation-delay: .8s; }
 .revealed .hero-to { animation-delay: 2s; }
+.revealed .hero-intro { animation: rise 1.2s var(--ease-out) 2.4s both; }
 @keyframes ink { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
 
@@ -227,9 +231,6 @@ body:not(.revealed) .scroll-cue { visibility: hidden; }
 .paper { background: linear-gradient(180deg, transparent, var(--veil) 140px, var(--veil) calc(100% - 140px), transparent); }
 .verse { max-width: 30ch; margin: 18px auto 0; font-size: 1.4rem; line-height: 1.55; font-style: italic; text-wrap: pretty; }
 
-.intro { padding: 72px 28px 0; }
-.intro p { max-width: 32ch; margin: 18px auto 0; text-wrap: pretty; }
-.intro .verse { margin-top: 0; }
 
 /* ---------- Date: frosted crystal band ---------- */
 .date { background: oklch(0.99 0.006 250 / .92); box-shadow: 0 0 0 1px oklch(0.8 0.03 255 / .5); color: var(--ink); margin: 72px 0 40px; }
@@ -337,7 +338,6 @@ footer { position: relative; padding: 22px; text-align: center; font-size: .72re
     /* depth: foreground rises faster than the page, text fades */
     .hero-drops { animation: drops-sway 7s ease-in-out infinite alternate, drops-lift linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
     .hero-fg { animation: fg-rise linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .hero-text { animation: fade-up linear both; animation-timeline: view(); animation-range: exit 0% exit 70%; }
     .closing-fg { animation: fg-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .closing-seal { animation: bloom linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
     .title { animation: grow-center linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }

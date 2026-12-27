@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/card-front.webp">
 <link rel="preload" as="image" href="assets/scene.webp">
-<link rel="stylesheet" href="style.css?v=17"><!-- bump ?v= on every change so phones skip their cached copy -->
+<link rel="stylesheet" href="style.css?v=20"><!-- bump ?v= on every change so phones skip their cached copy -->
 
 <script>
 // ===== EDIT ONLY THIS BLOCK =====
@@ -47,7 +47,6 @@ const CONFIG = {
       pageTitle: 'İlham & Əsmər · Toy dəvətnaməsi',
       coverDear: 'Əziz',
       guest: 'Qonağımız',              // replaced by ?to=Name in the link
-      coverInvite: 'sizi xoşbəxt günümüzə dəvət edirik',
       cardLabel: 'Toy dəvətnaməsi',
       sealHint: 'Açmaq üçün möhürə toxunun',
       heroKicker: 'Toy gecəsi',
@@ -89,7 +88,6 @@ const CONFIG = {
       pageTitle: 'Ильхам & Асмер · Свадебное приглашение',
       coverDear: 'Дорогой',
       guest: 'Гость',
-      coverInvite: 'приглашаем вас на нашу свадьбу',
       cardLabel: 'Свадебное приглашение',
       sealHint: 'Коснитесь печати, чтобы открыть',
       heroKicker: 'Свадебный вечер',
@@ -131,7 +129,6 @@ const CONFIG = {
       pageTitle: 'Ilham & Asmar · Wedding invitation',
       coverDear: 'Dear',
       guest: 'Guest',
-      coverInvite: 'we invite you to celebrate our wedding',
       cardLabel: 'Wedding invitation',
       sealHint: 'Touch the seal to open',
       heroKicker: 'Wedding evening',
@@ -217,7 +214,12 @@ const CONFIG = {
         <span class="amp">&amp;</span>
         <span class="n2" data-t="bride"></span>
       </h1>
-      <p class="hero-to"><span id="dear" data-t="coverDear"></span> <strong id="guest" data-t="guest"></strong><span data-t="coverInvite"></span></p>
+      <p class="hero-to"><span id="dear" data-t="coverDear"></span> <strong id="guest" data-t="guest"></strong></p>
+      <div class="hero-intro">
+        <p class="lead" data-t="intro1"></p>
+        <p data-t="intro2"></p>
+        <p data-t="intro3"></p>
+      </div>
     </div>
     <img class="hero-drops" src="assets/crystal-drops.webp" alt="">
     <img class="hero-fg" src="assets/foreground-flowers.webp" alt="">
@@ -225,13 +227,6 @@ const CONFIG = {
   </section>
 
   <div class="paper">
-    <!-- Intro -->
-    <section class="intro">
-      <p class="verse" data-t="intro1"></p>
-      <p data-t="intro2"></p>
-      <p data-t="intro3"></p>
-    </section>
-
     <!-- Date -->
     <section class="date" id="date">
       <h2 class="title" data-t="dateTitle"></h2>
