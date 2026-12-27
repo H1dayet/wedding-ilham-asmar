@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/card-front.webp">
 <link rel="preload" as="image" href="assets/scene.webp">
-<link rel="stylesheet" href="style.css?v=16"><!-- bump ?v= on every change so phones skip their cached copy -->
+<link rel="stylesheet" href="style.css?v=17"><!-- bump ?v= on every change so phones skip their cached copy -->
 
 <script>
 // ===== EDIT ONLY THIS BLOCK =====
@@ -60,7 +60,6 @@ const CONFIG = {
       events: [{ title: 'Toy mərasimi', time: '18:00', place: 'Sapfir Saray', address: 'Bakı, Azərbaycan' }],
       mapTitle: 'Məkanın xəritəsi',
       directions: 'Marşrutu göstər',
-      thanks: 'Təşəkkürlər',
       closing: 'Bu gecə yanımızda olmağınız bizim üçün ən qiymətli hədiyyədir. Sevincimizi sizinlə bölüşəcəyimiz anı səbirsizliklə gözləyirik.',
       regards: 'Hörmətlə,',
       married: 'Biz artıq ailəyik! Sevincimizi bizimlə bölüşdüyünüz üçün təşəkkür edirik.',
@@ -103,7 +102,6 @@ const CONFIG = {
       events: [{ title: 'Свадебное торжество', time: '18:00', place: 'Sapfir Saray', address: 'Баку, Азербайджан' }],
       mapTitle: 'Карта места',
       directions: 'Проложить маршрут',
-      thanks: 'Спасибо',
       closing: 'Ваше присутствие в этот вечер — самый дорогой подарок для нас. С нетерпением ждём момента, когда разделим нашу радость с вами.',
       regards: 'С уважением,',
       married: 'Теперь мы семья! Спасибо, что разделили с нами эту радость.',
@@ -146,7 +144,6 @@ const CONFIG = {
       events: [{ title: 'Wedding celebration', time: '18:00', place: 'Sapfir Saray', address: 'Baku, Azerbaijan' }],
       mapTitle: 'Map of the venue',
       directions: 'Get directions',
-      thanks: 'Thank you',
       closing: 'Your presence this evening is the most precious gift to us. We can’t wait to share our joy with you.',
       regards: 'With love,',
       married: 'We are a family now! Thank you for sharing our joy.',
@@ -301,11 +298,9 @@ const CONFIG = {
 
   <!-- Closing: back out into the ballroom -->
   <section class="closing">
-    <div class="wreath closing-wreath">
-      <img src="assets/wreath.webp" alt="" loading="lazy">
-      <div class="wreath-text">
-        <p class="thanks" data-t="thanks"></p>
-      </div>
+    <div class="closing-seal" aria-hidden="true">
+      <img src="assets/seal.webp" alt="" loading="lazy">
+      <span class="mono" data-t="mono"></span>
     </div>
     <div class="closing-note">
       <p data-t="closing"></p>
