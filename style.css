@@ -188,11 +188,14 @@ section { position: relative; padding: 88px 26px; text-align: center; }
   background: radial-gradient(closest-side, oklch(1 0 0 / .7), oklch(1 0 0 / .3) 60%, transparent); }
 body:not(.revealed) .hero-text { visibility: hidden; }   /* written in after the opening, not glimpsed before the music box opens */
 .kicker { font-size: .88rem; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-deep); padding-left: .34em; }
-.names { display: flex; flex-direction: column; font: 400 clamp(3.3rem, min(19vw, 9.6svh), 5.2rem)/1 var(--script); color: var(--navy); margin-top: 6px; text-shadow: 0 1px 0 #fff; }
+.names { display: flex; flex-direction: column; font: 400 clamp(2.8rem, min(15.5vw, 8svh), 4.4rem)/1 var(--script); color: var(--navy); margin-top: 6px; text-shadow: 0 1px 0 #fff; }
 .names .n1, .names .n2 { display: block; padding: .32em .35em .18em; }   /* tall top: the dot of İ and the top of Ə sit above the letters, and the ink mask clips anything outside the box */
 /* diagonal: groom steps up-left, bride down-right */
-.names .n1 { margin-right: 26%; }
-.names .n2 { margin-left: 26%; }
+.names .n1 { margin-right: 17%; }   /* compact stagger: names stay inside the side scrolls */
+.names .n2 { margin-left: 17%; }
+:lang(ru) .names, :lang(en) .names { font-size: clamp(2.6rem, min(14vw, 7.4svh), 4rem); }   /* Russian and English names run wider */
+:lang(ru) .names .n1, :lang(en) .names .n1 { margin-right: 8%; }
+:lang(ru) .names .n2, :lang(en) .names .n2 { margin-left: 8%; }
 .names .amp { font: italic 400 .36em/1.3 var(--serif); color: var(--gold-deep); margin: -1em 0 -.75em; }
 .hero-to { margin: 18px auto 0; font-size: 1.12rem; line-height: 1.4; font-style: italic; color: var(--ink-2); text-wrap: balance; }
 .hero-intro { max-width: 34ch; margin: 14px auto 0; padding: 0 24px; font-size: .95rem; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
